@@ -1,0 +1,92 @@
+/* =========================================================
+   CORREÇÃO GLOBAL DE LAYOUT E ÍCONES - TODAS AS ABAS
+========================================================= */
+
+/* 1. Evita corte horizontal e sobreposição da sidebar em todas as telas */
+html, body, #app, .shell {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.sidebar {
+  width: 250px;
+  z-index: 20;
+}
+
+.main-content {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  max-width: calc(100vw - 250px);
+  min-width: 0;
+  padding: 0 32px 60px;
+  overflow-x: hidden;
+}
+
+/* 2. Trava global para nenhum ícone ou ilustração estourar o tamanho */
+.sidebar svg,
+.main-content svg {
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+/* Ícones do menu lateral e botões */
+.side-nav button img,
+.side-nav button svg,
+.nav-icon img,
+.nav-icon svg,
+.topbar svg,
+.topbar img {
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  object-fit: contain;
+}
+
+/* Ícones e ilustrações dentro de cards, KPIs e painéis */
+.stat-icon img,
+.stat-icon svg,
+.stat-card > img,
+.stat-card > svg,
+.panel-heading img,
+.panel-heading svg,
+.category-icon img,
+.category-icon svg {
+  width: 28px !important;
+  height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  object-fit: contain;
+}
+
+/* 3. Corrige bugs de responsividade no tablet e celular */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 210px;
+  }
+  .main-content {
+    margin-left: 210px;
+    width: calc(100% - 210px);
+    max-width: calc(100vw - 210px);
+    padding: 0 20px 50px;
+  }
+}
+
+@media (max-width: 680px) {
+  .sidebar {
+    width: 100%;
+    position: sticky;
+  }
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 16px 40px;
+  }
+}
+
+@media (max-width: 580px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
