@@ -3180,3 +3180,220 @@ transform:translate(-50%,0)}
   .category-tabs button{
   white-space:nowrap}
 }
+/* =========================================================
+   CORREÇÃO COMPLETA DE LAYOUT E ÍCONES - PEDEIA (TODAS AS ABAS)
+========================================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #app, .shell {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 1. Corrige Sidebar fixa à esquerda e Conteúdo Principal à direita */
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: 250px !important;
+  z-index: 30;
+  background: #ffffff !important;
+  border-right: 1px solid var(--line, #e2e8e1);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.main-content {
+  margin-left: 250px !important;
+  width: calc(100% - 250px) !important;
+  max-width: calc(100vw - 250px) !important;
+  min-width: 0;
+  padding: 0 32px 70px !important;
+  overflow-x: hidden;
+}
+
+/* 2. Corrige a barra superior (.topbar) que estava sem estilo no canto */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 76px;
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line, #e2e8e1);
+  background: rgba(245, 247, 243, 0.96);
+  padding: 0 4px;
+  margin-bottom: 16px;
+}
+
+.breadcrumb {
+  color: #737b74;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.breadcrumb span {
+  margin: 0 8px;
+  color: #cbd5e1;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 3. Corrige cabeçalho e espaçamento de todas as abas */
+.page-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 24px 0;
+}
+
+.page-intro h1 {
+  margin: 0;
+  font: 600 clamp(26px, 3vw, 36px) "Space Grotesk", sans-serif;
+  color: var(--ink, #252a27);
+}
+
+.intro-copy {
+  margin: 8px 0 0;
+  color: var(--muted, #737b74);
+  font-size: 13px;
+}
+
+/* 4. Trava o tamanho de todos os ícones 3D e SVGs do menu lateral */
+.side-nav {
+  display: grid;
+  gap: 6px;
+}
+
+.side-nav button {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: transparent;
+  color: #5c6660;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.side-nav button img,
+.side-nav button svg,
+.nav-icon,
+.nav-icon img,
+.nav-icon svg {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  object-fit: contain !important;
+  flex-shrink: 0;
+}
+
+/* 5. Trava ícones e ilustrações dentro dos cards e abas (Relatórios, Visão Geral, etc.) */
+.main-content svg {
+  max-width: 100%;
+}
+
+.stat-card img,
+.stat-card svg,
+.panel img:not(.store-photo):not(.food-image img):not(.manage-emoji img):not(.support-image-preview),
+.panel svg {
+  max-width: 40px !important;
+  max-height: 40px !important;
+  object-fit: contain !important;
+}
+
+/* 6. Mini-card da loja e logo na sidebar */
+.brand img,
+.brand svg {
+  max-width: 32px !important;
+  max-height: 32px !important;
+  object-fit: contain !important;
+}
+
+.shop-mini {
+  margin: 18px 0;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8faf7;
+  border: 1px solid var(--line, #e2e8e1);
+  border-radius: 12px;
+}
+
+.shop-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--coral, #b9362b);
+  color: #fff;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* 7. Responsivo para tablet e celular */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 210px !important;
+  }
+  .main-content {
+    margin-left: 210px !important;
+    width: calc(100% - 210px) !important;
+    max-width: calc(100vw - 210px) !important;
+    padding: 0 20px 50px !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .shell {
+    display: block;
+  }
+  .sidebar {
+    position: sticky !important;
+    width: 100% !important;
+    height: auto !important;
+    bottom: auto !important;
+  }
+  .main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 16px 40px !important;
+  }
+}
+
+@media (max-width: 580px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
