@@ -1,0 +1,81 @@
+/* =========================================================
+   Correção de alinhamento, ícones e tela de Relatórios
+========================================================= */
+
+/* 1. Impede vazamento horizontal da página inteira */
+html, body, #app, .shell {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.main-content {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  padding: 0 32px 60px;
+}
+
+/* 2. Trava o tamanho de todos os ícones/ilustrações para não estourarem */
+.sidebar img,
+.sidebar svg,
+.main-content img,
+.main-content svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Limita ícones dentro de botões, cards e menus */
+.side-nav button img,
+.side-nav button svg,
+.nav-icon img,
+.nav-icon svg {
+  width: 20px !important;
+  height: 20px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Limita ilustrações dentro dos cards de resumo e abas */
+.stat-card img,
+.stat-card svg,
+.panel img,
+.panel svg {
+  max-width: 48px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+/* Mantém fotos reais de loja/produto no tamanho normal */
+.store-photo,
+.food-image img,
+.manage-emoji img,
+.editor-avatar img {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+}
+
+/* 3. Corrige bug de sintaxe da grade no celular */
+@media (max-width: 900px) {
+  .main-content {
+    margin-left: 210px;
+    width: calc(100% - 210px);
+    padding: 0 20px 50px;
+  }
+}
+
+@media (max-width: 680px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 0 16px 40px;
+  }
+}
+
+@media (max-width: 580px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
